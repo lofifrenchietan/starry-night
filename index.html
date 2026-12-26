@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TAN's Starry Night Catch v1.2 · Lofi Frenchie TAN</title>
+  <title>TAN's Starry Night Catch v1.3 · Lofi Frenchie TAN</title>
   <style>
     :root {
       --bg-outer: #050b18;
@@ -312,13 +312,23 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 88px 16px 18px;
+      justify-content: flex-start;
+      padding: 84px 14px 16px;
       background: radial-gradient(circle at 50% 35%, rgba(11, 22, 44, 0.56), rgba(7, 14, 30, 0.88));
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
       transition: opacity 0.3s ease;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .start-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: auto 0;
+      flex-shrink: 0;
     }
 
     .overlay.hidden {
@@ -593,15 +603,18 @@
 
     /* Postcard Result Overlay */
     #result-overlay {
-      padding: 84px 16px 16px;
+      padding: 80px 14px 16px;
+      justify-content: flex-start;
     }
 
     .postcard {
       width: 100%;
+      margin: auto 0;
+      flex-shrink: 0;
       background: linear-gradient(165deg, #fbf4e4 0%, #f3e6cc 100%);
       color: #182338;
       border-radius: 18px;
-      padding: 13px 14px 12px;
+      padding: 12px 13px 11px;
       position: relative;
       box-shadow:
         0 20px 52px rgba(0, 0, 0, 0.62),
@@ -762,11 +775,12 @@
 
     #copy-status {
       margin-top: 5px;
-      margin-bottom: 7px;
-      font-size: 11px;
-      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.3;
       color: #1c5a3a;
-      min-height: 14px;
+      min-height: 15px;
     }
 
     .postcard-actions-3 {
@@ -812,6 +826,199 @@
       font-style: italic;
       font-size: 9.5px;
       color: #7c6b4f;
+    }
+
+    /* Official TAN&CO Lounge Bar (Reverse Funnel) */
+    .lounge-bar {
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(244, 197, 66, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lounge-bar.lounge-postcard {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(182, 134, 42, 0.34);
+    }
+
+    .lounge-heading {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      opacity: 0.9;
+      line-height: 1.1;
+    }
+
+    .lounge-bar.lounge-postcard .lounge-heading {
+      color: #7d5b1a;
+      opacity: 1;
+    }
+
+    .lounge-pills {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .lounge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 197, 66, 0.44);
+      background: linear-gradient(145deg, rgba(13, 29, 58, 0.92), rgba(20, 44, 84, 0.88));
+      color: #fae6ad;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lounge-pill:hover {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(20, 44, 84, 0.96), rgba(29, 63, 115, 0.94));
+      box-shadow: 0 4px 14px rgba(244, 197, 66, 0.22);
+    }
+
+    .lounge-pill:active {
+      transform: scale(0.96);
+    }
+
+    .lounge-bar.lounge-postcard .lounge-pill {
+      border-color: #cfa03b;
+      background: linear-gradient(145deg, #122647 0%, #1c3d70 100%);
+      color: #fbf0cf;
+      box-shadow: 0 3px 10px rgba(18, 38, 71, 0.2);
+    }
+
+    .lounge-bar.lounge-postcard .lounge-pill:hover {
+      border-color: #f4c542;
+      background: linear-gradient(145deg, #17315c 0%, #244f8f 100%);
+    }
+
+    @keyframes ytGoldPulse {
+      0%, 100% {
+        transform: scale(1);
+        border-color: #f4c542;
+        box-shadow: 0 0 0 0 rgba(244, 197, 66, 0.58), 0 0 12px rgba(244, 197, 66, 0.45);
+      }
+      50% {
+        transform: scale(1.045);
+        border-color: #fff0b8;
+        box-shadow: 0 0 0 6px rgba(244, 197, 66, 0), 0 0 22px rgba(244, 197, 66, 0.92);
+      }
+    }
+
+    .lounge-pill.yt-pulse-glow {
+      animation: ytGoldPulse 1s ease-in-out 3;
+      background: linear-gradient(135deg, #9a6d16 0%, #d9a42e 55%, #b8821c 100%) !important;
+      color: #fffdf5 !important;
+      border-color: #fff0b8 !important;
+      text-shadow: 0 1px 3px rgba(14, 24, 46, 0.45);
+    }
+
+    @media (max-width: 390px) {
+      .lounge-pills {
+        gap: 4px;
+      }
+      .lounge-pill {
+        font-size: 9.6px;
+        padding: 7px 3px;
+        letter-spacing: -0.02em;
+      }
+    }
+
+    @media (max-height: 700px) {
+      .overlay {
+        padding: 74px 12px 12px;
+      }
+      #result-overlay {
+        padding: 72px 12px 12px;
+      }
+      .game-title {
+        font-size: 21px;
+      }
+      .game-subtitle {
+        margin-bottom: 7px;
+      }
+      .start-meta-bar,
+      .dog-grid,
+      .legend-bar {
+        margin-bottom: 8px;
+      }
+      .dog-portrait {
+        width: 60px;
+        height: 60px;
+      }
+      .btn-primary {
+        padding: 10px 14px;
+      }
+      .btn-shop-open {
+        padding: 8px 12px;
+      }
+      .controls-hint {
+        margin-top: 6px;
+      }
+      .postcard {
+        padding: 10px 11px 9px;
+      }
+      .postcard-medallion {
+        width: 66px;
+        height: 66px;
+        margin: 1px 0 4px;
+      }
+      #result-portrait {
+        width: 64px;
+        height: 64px;
+      }
+      .postcard-tier {
+        font-size: 17px;
+      }
+      .postcard-dogline {
+        margin-bottom: 5px;
+      }
+      .score-ribbon {
+        padding: 5px 16px;
+        margin-bottom: 4px;
+      }
+      .score-ribbon-num {
+        font-size: 22px;
+      }
+      .best-note {
+        margin-bottom: 6px;
+      }
+      .btn-copy {
+        padding: 8px 10px;
+      }
+      .btn-secondary {
+        padding: 8px 7px;
+      }
+      .lounge-bar,
+      .lounge-bar.lounge-postcard {
+        margin-top: 7px;
+        padding-top: 6px;
+        gap: 5px;
+      }
+      .postcard-footer {
+        margin-top: 5px;
+      }
     }
 
     /* Atelier Shop & Wardrobe Modal */
@@ -1031,7 +1238,7 @@
 </head>
 <body>
   <div id="app-shell">
-    <canvas id="game-canvas" aria-label="TAN's Starry Night Catch v1.2"></canvas>
+    <canvas id="game-canvas" aria-label="TAN's Starry Night Catch v1.3"></canvas>
 
     <!-- Floating Top HUD -->
     <div id="hud">
@@ -1079,59 +1286,70 @@
 
     <!-- Start & Character Selection Screen -->
     <section id="start-overlay" class="overlay" aria-label="Choose Your Companion">
-      <div class="brand-eyebrow">TAN&amp;CO · Living Legacy v1.2</div>
-      <h1 class="game-title">TAN's Starry Night Catch</h1>
-      <p class="game-subtitle">Zero-Code $0 Game at 50 · Lofi Frenchie TAN</p>
+      <div class="start-content">
+        <div class="brand-eyebrow">TAN&amp;CO · Living Legacy v1.3</div>
+        <h1 class="game-title">TAN's Starry Night Catch</h1>
+        <p class="game-subtitle">Zero-Code $0 Game at 50 · Lofi Frenchie TAN</p>
 
-      <div class="start-meta-bar">
-        <div class="starlight-pill">✦ <span id="start-starlight">0</span> Starlight</div>
-        <button type="button" id="start-sens-btn" class="start-sens-btn">Control: Instant</button>
+        <div class="start-meta-bar">
+          <div class="starlight-pill">✦ <span id="start-starlight">0</span> Starlight</div>
+          <button type="button" id="start-sens-btn" class="start-sens-btn">Control: Instant</button>
+        </div>
+
+        <p class="section-prompt">Choose your starry night companion</p>
+
+        <div class="dog-grid" role="radiogroup" aria-label="Select Dog">
+          <button type="button" class="dog-card selected" data-dog="Tan" aria-checked="true">
+            <canvas class="dog-portrait" id="portrait-Tan" width="144" height="144"></canvas>
+            <span class="dog-name">Tan</span>
+            <span class="dog-breed">Big Sister</span>
+            <span class="dog-passive">Cloud Shield</span>
+          </button>
+          <button type="button" class="dog-card" data-dog="Dallae" aria-checked="false">
+            <canvas class="dog-portrait" id="portrait-Dallae" width="144" height="144"></canvas>
+            <span class="dog-name">Dallae</span>
+            <span class="dog-breed">Treat Connoisseur</span>
+            <span class="dog-passive">Gourmet +20%</span>
+          </button>
+          <button type="button" class="dog-card" data-dog="Doosik" aria-checked="false">
+            <canvas class="dog-portrait" id="portrait-Doosik" width="144" height="144"></canvas>
+            <span class="dog-name">Doosik</span>
+            <span class="dog-breed">Speedy Maknae</span>
+            <span class="dog-passive">Swift Paw</span>
+          </button>
+        </div>
+
+        <div class="legend-bar">
+          <div class="legend-item"><span>✦ Star</span> <span class="legend-pts-pos">+10</span></div>
+          <div class="legend-item"><span>🦴 Biscuit</span> <span class="legend-pts-pos">+30</span></div>
+          <div class="legend-item"><span>🥐 LV.2+</span> <span class="legend-pts-pos">+50</span></div>
+          <div class="legend-item"><span>⛈ Cloud</span> <span class="legend-pts-neg">-15</span></div>
+        </div>
+
+        <div class="start-actions">
+          <button type="button" id="start-btn" class="btn-primary">Begin Starry Night</button>
+          <button type="button" id="start-shop-btn" class="btn-shop-open">✦ Atelier Shop &amp; Wardrobe</button>
+        </div>
+
+        <p class="controls-hint">
+          Desktop: Mouse anywhere on screen or ← → Keys · Mobile: Slide Finger
+        </p>
+
+        <nav class="lounge-bar" aria-label="Official TAN&amp;CO Lounge">
+          <div class="lounge-heading">Official TAN&amp;CO Lounge</div>
+          <div class="lounge-pills">
+            <a class="lounge-pill" href="https://www.youtube.com/@LofiFrenchieTAN" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+            <a class="lounge-pill" href="https://www.instagram.com/tanandco.lifestyle" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+            <a class="lounge-pill" href="https://distrokid.com/hyperfollow/tanandco/tans-lofi-therapy-vol-2" target="_blank" rel="noopener noreferrer">🎧 Sleep Album</a>
+          </div>
+        </nav>
       </div>
-
-      <p class="section-prompt">Choose your starry night companion</p>
-
-      <div class="dog-grid" role="radiogroup" aria-label="Select Dog">
-        <button type="button" class="dog-card selected" data-dog="Tan" aria-checked="true">
-          <canvas class="dog-portrait" id="portrait-Tan" width="144" height="144"></canvas>
-          <span class="dog-name">Tan</span>
-          <span class="dog-breed">Big Sister</span>
-          <span class="dog-passive">Cloud Shield</span>
-        </button>
-        <button type="button" class="dog-card" data-dog="Dallae" aria-checked="false">
-          <canvas class="dog-portrait" id="portrait-Dallae" width="144" height="144"></canvas>
-          <span class="dog-name">Dallae</span>
-          <span class="dog-breed">Treat Connoisseur</span>
-          <span class="dog-passive">Gourmet +20%</span>
-        </button>
-        <button type="button" class="dog-card" data-dog="Doosik" aria-checked="false">
-          <canvas class="dog-portrait" id="portrait-Doosik" width="144" height="144"></canvas>
-          <span class="dog-name">Doosik</span>
-          <span class="dog-breed">Speedy Maknae</span>
-          <span class="dog-passive">Swift Paw</span>
-        </button>
-      </div>
-
-      <div class="legend-bar">
-        <div class="legend-item"><span>✦ Star</span> <span class="legend-pts-pos">+10</span></div>
-        <div class="legend-item"><span>🦴 Biscuit</span> <span class="legend-pts-pos">+30</span></div>
-        <div class="legend-item"><span>🥐 LV.2+</span> <span class="legend-pts-pos">+50</span></div>
-        <div class="legend-item"><span>⛈ Cloud</span> <span class="legend-pts-neg">-15</span></div>
-      </div>
-
-      <div class="start-actions">
-        <button type="button" id="start-btn" class="btn-primary">Begin Starry Night</button>
-        <button type="button" id="start-shop-btn" class="btn-shop-open">✦ Atelier Shop &amp; Wardrobe</button>
-      </div>
-
-      <p class="controls-hint">
-        Desktop: Mouse anywhere on screen or ← → Keys · Mobile: Slide Finger
-      </p>
     </section>
 
     <!-- Museum Postcard Result Overlay -->
     <section id="result-overlay" class="overlay hidden" aria-label="Starry Night Postcard Result">
       <div class="postcard">
-        <div class="postcard-stamp">Starry Night Atelier · Postcard v1.2</div>
+        <div class="postcard-stamp">Starry Night Atelier · Postcard v1.3</div>
         <div id="wardrobe-unlock-badge">🎁 NEW WARDROBE UNLOCKED!</div>
         <div class="postcard-medallion">
           <canvas id="result-portrait" width="152" height="152"></canvas>
@@ -1155,6 +1373,15 @@
           <button type="button" id="play-again-btn" class="btn-secondary gold-fill">Play Again</button>
           <button type="button" id="switch-dog-btn" class="btn-secondary">Switch Dog</button>
         </div>
+
+        <nav class="lounge-bar lounge-postcard" aria-label="Official TAN&amp;CO Lounge">
+          <div class="lounge-heading">Official TAN&amp;CO Lounge</div>
+          <div class="lounge-pills">
+            <a id="res-yt-link" class="lounge-pill" href="https://www.youtube.com/@LofiFrenchieTAN" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+            <a class="lounge-pill" href="https://www.instagram.com/tanandco.lifestyle" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+            <a class="lounge-pill" href="https://distrokid.com/hyperfollow/tanandco/tans-lofi-therapy-vol-2" target="_blank" rel="noopener noreferrer">🎧 Sleep Album</a>
+          </div>
+        </nav>
 
         <div class="postcard-footer">Zero-Code $0 Game at 50 · Lofi Frenchie TAN</div>
       </div>
@@ -1393,9 +1620,11 @@
       var resBestNoteEl = document.getElementById("res-best-note");
       var copyBtn = document.getElementById("copy-btn");
       var copyStatusEl = document.getElementById("copy-status");
+      var resYtLink = document.getElementById("res-yt-link");
       var resShopBtn = document.getElementById("res-shop-btn");
       var playAgainBtn = document.getElementById("play-again-btn");
       var switchDogBtn = document.getElementById("switch-dog-btn");
+      var ytGlowTimer = null;
 
       var shopModal = document.getElementById("shop-modal");
       var shopStarlightEl = document.getElementById("shop-starlight");
@@ -2943,6 +3172,7 @@
         resultOverlay.classList.add("hidden");
         shopModal.classList.add("hidden");
         copyStatusEl.textContent = "";
+        clearYoutubePulse();
         updateHud();
       }
 
@@ -3007,6 +3237,8 @@
 
         renderAllPortraits();
         copyStatusEl.textContent = "";
+        clearYoutubePulse();
+        resultOverlay.scrollTop = 0;
         resultOverlay.classList.remove("hidden");
       }
 
@@ -3654,6 +3886,8 @@
         state.timeLeft = BASE_DURATION + saveData.upgrades.hourglass * 3;
         state.items = [];
         resultOverlay.classList.add("hidden");
+        clearYoutubePulse();
+        startOverlay.scrollTop = 0;
         startOverlay.classList.remove("hidden");
         renderAllPortraits();
         updateStarlightUI();
@@ -3674,7 +3908,7 @@
       });
 
       resetSaveBtn.addEventListener("click", function () {
-        if (!window.confirm("Reset all v1.2 Starlight, upgrades, best score, and wardrobe unlocks?")) return;
+        if (!window.confirm("Reset all v1.3 Starlight, upgrades, best score, and wardrobe unlocks?")) return;
         saveData = createDefaultSave();
         persistSave();
         syncSelectedDogCards();
@@ -3719,9 +3953,31 @@
         return ok;
       }
 
+      function clearYoutubePulse() {
+        if (ytGlowTimer) {
+          window.clearTimeout(ytGlowTimer);
+          ytGlowTimer = null;
+        }
+        if (resYtLink) {
+          resYtLink.classList.remove("yt-pulse-glow");
+        }
+      }
+
+      function triggerYoutubePulse() {
+        if (!resYtLink) return;
+        clearYoutubePulse();
+        void resYtLink.offsetWidth;
+        resYtLink.classList.add("yt-pulse-glow");
+        ytGlowTimer = window.setTimeout(function () {
+          resYtLink.classList.remove("yt-pulse-glow");
+          ytGlowTimer = null;
+        }, 3000);
+      }
+
       function showCopiedSuccess() {
         copyStatusEl.style.color = "#1c5a3a";
-        copyStatusEl.textContent = "Copied! Paste in YouTube/IG comments 🐾";
+        copyStatusEl.textContent = "Copied! Tap ▶ YouTube below to paste & challenge Dad!";
+        triggerYoutubePulse();
       }
 
       copyBtn.addEventListener("click", function () {
@@ -3729,7 +3985,8 @@
         var lvTag = LEVEL_INFO[state.level].tag;
         var shareText =
           "🐾 I reached " + lvTag + " with " + state.score + " pts as " + saveData.selectedDog +
-          " in TAN's Starry Night Catch! Can you beat me? ✨ #LofiFrenchieTAN";
+          " in TAN's Starry Night Catch! Can you beat me? ✨ #LofiFrenchieTAN\n" +
+          "Play free: lofifrenchietan.github.io/starry-night | YouTube: @LofiFrenchieTAN";
 
         var useModernApi =
           navigator.clipboard &&
